@@ -56,95 +56,95 @@ class FoliaScheduler implements GlobalScheduler {
     }
 
     @Override
-    public RunnableTask runTask(Runnable runnable) {
+    public GlobalTask runTask(Runnable runnable) {
         return runTask(plugin, runnable);
     }
 
     @Override
-    public RunnableTask runTaskLater(Runnable runnable, long delay) {
+    public GlobalTask runTaskLater(Runnable runnable, long delay) {
         return runTaskLater(plugin, runnable, delay);
     }
 
     @Override
-    public RunnableTask runTaskTimer(Runnable runnable, long delay, long period) {
+    public GlobalTask runTaskTimer(Runnable runnable, long delay, long period) {
         return runTaskTimer(plugin, runnable, delay, period);
     }
 
     @Override
-    public RunnableTask runTask(Plugin plugin, Runnable runnable) {
+    public GlobalTask runTask(Plugin plugin, Runnable runnable) {
         return new FoliaTask(globalRegionScheduler.run(plugin, task -> runnable.run()), nextId());
     }
 
     @Override
-    public RunnableTask runTaskLater(Plugin plugin, Runnable runnable, long delay) {
+    public GlobalTask runTaskLater(Plugin plugin, Runnable runnable, long delay) {
         if (delay <= 0) return runTask(runnable);
         return new FoliaTask(globalRegionScheduler.runDelayed(plugin, task -> runnable.run(), delay), nextId());
     }
 
     @Override
-    public RunnableTask runTaskTimer(Plugin plugin, Runnable runnable, long delay, long period) {
+    public GlobalTask runTaskTimer(Plugin plugin, Runnable runnable, long delay, long period) {
         return new FoliaTask(globalRegionScheduler.runAtFixedRate(plugin, task -> runnable.run(), delay <= 0 ? 1L : delay, period), nextId());
     }
 
     @Override
-    public RunnableTask runTaskAsynchronously(Runnable runnable) {
+    public GlobalTask runTaskAsynchronously(Runnable runnable) {
         return runTaskAsynchronously(plugin, runnable);
     }
 
     @Override
-    public RunnableTask runTaskLaterAsynchronously(Runnable runnable, long delay) {
+    public GlobalTask runTaskLaterAsynchronously(Runnable runnable, long delay) {
         return runTaskLaterAsynchronously(plugin, runnable, delay);
     }
 
     @Override
-    public RunnableTask runTaskTimerAsynchronously(Runnable runnable, long delay, long period) {
+    public GlobalTask runTaskTimerAsynchronously(Runnable runnable, long delay, long period) {
         return runTaskTimerAsynchronously(plugin, runnable, delay, period);
     }
 
     @Override
-    public RunnableTask runTaskAsynchronously(Plugin plugin, Runnable runnable) {
+    public GlobalTask runTaskAsynchronously(Plugin plugin, Runnable runnable) {
         return new FoliaTask(asyncScheduler.runNow(plugin, task -> runnable.run()), nextId());
     }
 
     @Override
-    public RunnableTask runTaskLaterAsynchronously(Plugin plugin, Runnable runnable, long delay) {
+    public GlobalTask runTaskLaterAsynchronously(Plugin plugin, Runnable runnable, long delay) {
         return new FoliaTask(asyncScheduler.runDelayed(plugin, task -> runnable.run(), (delay <= 0 ? 1L : delay) * 50L, TimeUnit.MILLISECONDS), nextId());
     }
 
     @Override
-    public RunnableTask runTaskTimerAsynchronously(Plugin plugin, Runnable runnable, long delay, long period) {
+    public GlobalTask runTaskTimerAsynchronously(Plugin plugin, Runnable runnable, long delay, long period) {
         return new FoliaTask(asyncScheduler.runAtFixedRate(plugin, task -> runnable.run(), (delay <= 0 ? 1L : delay) * 50, period * 50, TimeUnit.MILLISECONDS), nextId());
     }
 
     @Override
-    public RunnableTask runTask(Location location, Runnable runnable) {
+    public GlobalTask runTask(Location location, Runnable runnable) {
         return new FoliaTask(regionScheduler.run(plugin, location, task -> runnable.run()), nextId());
     }
 
     @Override
-    public RunnableTask runTaskLater(Location location, Runnable runnable, long delay) {
+    public GlobalTask runTaskLater(Location location, Runnable runnable, long delay) {
         if (delay <= 0) return runTask(runnable);
         return new FoliaTask(regionScheduler.runDelayed(plugin, location, task -> runnable.run(), delay), nextId());
     }
 
     @Override
-    public RunnableTask runTaskTimer(Location location, Runnable runnable, long delay, long period) {
+    public GlobalTask runTaskTimer(Location location, Runnable runnable, long delay, long period) {
         return new FoliaTask(regionScheduler.runAtFixedRate(plugin, location, task -> runnable.run(), delay <= 0 ? 1L : delay, period), nextId());
     }
 
     @Override
-    public RunnableTask runTask(Entity entity, Runnable runnable) {
+    public GlobalTask runTask(Entity entity, Runnable runnable) {
         return new FoliaTask(entity.getScheduler().run(plugin, task -> runnable.run(), null), nextId());
     }
 
     @Override
-    public RunnableTask runTaskLater(Entity entity, Runnable runnable, long delay) {
+    public GlobalTask runTaskLater(Entity entity, Runnable runnable, long delay) {
         if (delay <= 0) return runTask(entity, runnable);
         return new FoliaTask(entity.getScheduler().runDelayed(plugin, task -> runnable.run(), null, delay), nextId());
     }
 
     @Override
-    public RunnableTask runTaskTimer(Entity entity, Runnable runnable, long delay, long period) {
+    public GlobalTask runTaskTimer(Entity entity, Runnable runnable, long delay, long period) {
         return new FoliaTask(entity.getScheduler().runAtFixedRate(plugin, task -> runnable.run(), null, delay <= 0 ? 1L : delay, period), nextId());
     }
 
@@ -156,7 +156,7 @@ class FoliaScheduler implements GlobalScheduler {
     @Override
     public void cancel(int taskId) {
         try {
-            tasks.remove(taskId).cancel();
+            tasks.get(taskId).cancel();
         } catch (Exception e) {
             // If the task is not found or already cancelled, we can ignore the exception
             // This is a common case when tasks are removed from the map after completion
@@ -189,7 +189,7 @@ class FoliaScheduler implements GlobalScheduler {
         return "FoliaScheduler{plugin=" + plugin + '}';
     }
 
-    private final class FoliaTask implements RunnableTask {
+    private final class FoliaTask implements GlobalTask {
 
         private final ScheduledTask task;
         @Getter
@@ -204,6 +204,7 @@ class FoliaScheduler implements GlobalScheduler {
         @Override
         public void cancel() {
             task.cancel();
+            tasks.remove(taskId);
         }
 
         public boolean isCancelled() {

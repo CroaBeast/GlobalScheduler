@@ -64,7 +64,7 @@ public interface GlobalScheduler {
      *
      * @param runnable The task to execute
      */
-    RunnableTask runTask(Runnable runnable);
+    GlobalTask runTask(Runnable runnable);
 
     /**
      * Schedules a task to be executed after the specified delay in ticks <br>
@@ -74,7 +74,7 @@ public interface GlobalScheduler {
      * @param runnable The task to execute
      * @param delay    The delay, in ticks
      */
-    RunnableTask runTaskLater(Runnable runnable, long delay);
+    GlobalTask runTaskLater(Runnable runnable, long delay);
 
     /**
      * Schedules a repeating task to be executed after the initial delay with the specified period <br>
@@ -85,25 +85,25 @@ public interface GlobalScheduler {
      * @param delay    The initial delay, in ticks.
      * @param period   The period, in ticks.
      */
-    RunnableTask runTaskTimer(Runnable runnable, long delay, long period);
+    GlobalTask runTaskTimer(Runnable runnable, long delay, long period);
 
     /**
      * Deprecated: use {@link #runTask(Runnable)}
      */
     @Deprecated
-    RunnableTask runTask(Plugin plugin, Runnable runnable);
+    GlobalTask runTask(Plugin plugin, Runnable runnable);
 
     /**
      * Deprecated: use {@link #runTaskLater(Runnable, long)}
      */
     @Deprecated
-    RunnableTask runTaskLater(Plugin plugin, Runnable runnable, long delay);
+    GlobalTask runTaskLater(Plugin plugin, Runnable runnable, long delay);
 
     /**
      * Deprecated: use {@link #runTaskTimer(Runnable, long, long)}
      */
     @Deprecated
-    RunnableTask runTaskTimer(Plugin plugin, Runnable runnable, long delay, long period);
+    GlobalTask runTaskTimer(Plugin plugin, Runnable runnable, long delay, long period);
 
     /**
      * <b>Folia & Paper</b>: Schedules a task to be executed on the region which owns the location on the next tick
@@ -113,7 +113,7 @@ public interface GlobalScheduler {
      * @param location The location which the region executing should own
      * @param runnable The task to execute
      */
-    default RunnableTask runTask(Location location, Runnable runnable) {
+    default GlobalTask runTask(Location location, Runnable runnable) {
         return runTask(runnable);
     }
 
@@ -127,7 +127,7 @@ public interface GlobalScheduler {
      * @param runnable The task to execute
      * @param delay    The delay, in ticks.
      */
-    default RunnableTask runTaskLater(Location location, Runnable runnable, long delay) {
+    default GlobalTask runTaskLater(Location location, Runnable runnable, long delay) {
         return runTaskLater(runnable, delay);
     }
 
@@ -142,7 +142,7 @@ public interface GlobalScheduler {
      * @param delay    The initial delay, in ticks.
      * @param period   The period, in ticks.
      */
-    default RunnableTask runTaskTimer(Location location, Runnable runnable, long delay, long period) {
+    default GlobalTask runTaskTimer(Location location, Runnable runnable, long delay, long period) {
         return runTaskTimer(runnable, delay, period);
     }
 
@@ -150,7 +150,7 @@ public interface GlobalScheduler {
      * Deprecated: use {@link #execute(Runnable)} or {@link #runTask(Runnable)}
      */
     @Deprecated
-    default RunnableTask scheduleSyncDelayedTask(Runnable runnable) {
+    default GlobalTask scheduleSyncDelayedTask(Runnable runnable) {
         return runTask(runnable);
     }
 
@@ -158,7 +158,7 @@ public interface GlobalScheduler {
      * Deprecated: use {@link #runTaskLater(Runnable, long)}
      */
     @Deprecated
-    default RunnableTask scheduleSyncDelayedTask(Runnable runnable, long delay) {
+    default GlobalTask scheduleSyncDelayedTask(Runnable runnable, long delay) {
         return runTaskLater(runnable, delay);
     }
 
@@ -166,7 +166,7 @@ public interface GlobalScheduler {
      * Deprecated: use {@link #runTaskTimer(Runnable, long, long)}
      */
     @Deprecated
-    default RunnableTask scheduleSyncRepeatingTask(Runnable runnable, long delay, long period) {
+    default GlobalTask scheduleSyncRepeatingTask(Runnable runnable, long delay, long period) {
         return runTaskTimer(runnable, delay, period);
     }
 
@@ -179,7 +179,7 @@ public interface GlobalScheduler {
      * @param entity   The entity whose location the region executing should own
      * @param runnable The task to execute
      */
-    default RunnableTask runTask(Entity entity, Runnable runnable) {
+    default GlobalTask runTask(Entity entity, Runnable runnable) {
         return runTask(runnable);
     }
 
@@ -193,7 +193,7 @@ public interface GlobalScheduler {
      * @param runnable The task to execute
      * @param delay    The delay, in ticks.
      */
-    default RunnableTask runTaskLater(Entity entity, Runnable runnable, long delay) {
+    default GlobalTask runTaskLater(Entity entity, Runnable runnable, long delay) {
         return runTaskLater(runnable, delay);
     }
 
@@ -208,7 +208,7 @@ public interface GlobalScheduler {
      * @param delay    The initial delay, in ticks.
      * @param period   The period, in ticks.
      */
-    default RunnableTask runTaskTimer(Entity entity, Runnable runnable, long delay, long period) {
+    default GlobalTask runTaskTimer(Entity entity, Runnable runnable, long delay, long period) {
         return runTaskTimer(runnable, delay, period);
     }
 
@@ -216,18 +216,18 @@ public interface GlobalScheduler {
      * Schedules the specified task to be executed asynchronously immediately
      *
      * @param runnable The task to execute
-     * @return The {@link RunnableTask} that represents the scheduled task
+     * @return The {@link GlobalTask} that represents the scheduled task
      */
-    RunnableTask runTaskAsynchronously(Runnable runnable);
+    GlobalTask runTaskAsynchronously(Runnable runnable);
 
     /**
      * Schedules the specified task to be executed asynchronously after the time delay has passed
      *
      * @param runnable The task to execute
      * @param delay    The time delay to pass before the task should be executed
-     * @return The {@link RunnableTask} that represents the scheduled task
+     * @return The {@link GlobalTask} that represents the scheduled task
      */
-    RunnableTask runTaskLaterAsynchronously(Runnable runnable, long delay);
+    GlobalTask runTaskLaterAsynchronously(Runnable runnable, long delay);
 
     /**
      * Schedules the specified task to be executed asynchronously after the initial delay has passed,
@@ -236,27 +236,27 @@ public interface GlobalScheduler {
      * @param runnable The task to execute
      * @param delay    The time delay to pass before the first execution of the task, in ticks
      * @param period   The time between task executions after the first execution of the task, in ticks
-     * @return The {@link RunnableTask} that represents the scheduled task
+     * @return The {@link GlobalTask} that represents the scheduled task
      */
-    RunnableTask runTaskTimerAsynchronously(Runnable runnable, long delay, long period);
+    GlobalTask runTaskTimerAsynchronously(Runnable runnable, long delay, long period);
 
     /**
      * Deprecated: use {@link #runTaskAsynchronously(Runnable)} after creating a scheduler for that plugin.
      */
     @Deprecated
-    RunnableTask runTaskAsynchronously(Plugin plugin, Runnable runnable);
+    GlobalTask runTaskAsynchronously(Plugin plugin, Runnable runnable);
 
     /**
      * Deprecated: use {@link #runTaskLaterAsynchronously(Runnable, long)} after creating a scheduler for that plugin.
      */
     @Deprecated
-    RunnableTask runTaskLaterAsynchronously(Plugin plugin, Runnable runnable, long delay);
+    GlobalTask runTaskLaterAsynchronously(Plugin plugin, Runnable runnable, long delay);
 
     /**
      * Deprecated: use {@link #runTaskTimerAsynchronously(Runnable, long, long)} after creating a scheduler for that plugin.
      */
     @Deprecated
-    RunnableTask runTaskTimerAsynchronously(Plugin plugin, Runnable runnable, long delay, long period);
+    GlobalTask runTaskTimerAsynchronously(Plugin plugin, Runnable runnable, long delay, long period);
 
     /**
      * Calls a method on the main thread and returns a Future object. This task will be executed

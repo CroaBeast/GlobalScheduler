@@ -9,7 +9,7 @@ import org.bukkit.plugin.Plugin;
  * including cancellation, checking if it's running or repeating, and retrieving
  * the plugin under which the task was scheduled.
  */
-public interface RunnableTask {
+public interface GlobalTask {
 
     /**
      * @return The id of this task.

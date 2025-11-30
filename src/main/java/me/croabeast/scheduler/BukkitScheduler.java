@@ -31,62 +31,62 @@ final class BukkitScheduler implements GlobalScheduler {
     }
 
     @Override
-    public RunnableTask runTask(Runnable runnable) {
+    public GlobalTask runTask(Runnable runnable) {
         return new BukkitTask(Bukkit.getScheduler().runTask(plugin, runnable));
     }
 
     @Override
-    public RunnableTask runTaskLater(Runnable runnable, long delay) {
+    public GlobalTask runTaskLater(Runnable runnable, long delay) {
         return new BukkitTask(Bukkit.getScheduler().runTaskLater(plugin, runnable, delay));
     }
 
     @Override
-    public RunnableTask runTaskTimer(Runnable runnable, long delay, long period) {
+    public GlobalTask runTaskTimer(Runnable runnable, long delay, long period) {
         return new BukkitTask(Bukkit.getScheduler().runTaskTimer(plugin, runnable, delay, period), true);
     }
 
     @Override
-    public RunnableTask runTask(Plugin plugin, Runnable runnable) {
+    public GlobalTask runTask(Plugin plugin, Runnable runnable) {
         return new BukkitTask(Bukkit.getScheduler().runTask(plugin, runnable));
     }
 
     @Override
-    public RunnableTask runTaskLater(Plugin plugin, Runnable runnable, long delay) {
+    public GlobalTask runTaskLater(Plugin plugin, Runnable runnable, long delay) {
         return new BukkitTask(Bukkit.getScheduler().runTaskLater(plugin, runnable, delay));
     }
 
     @Override
-    public RunnableTask runTaskTimer(Plugin plugin, Runnable runnable, long delay, long period) {
+    public GlobalTask runTaskTimer(Plugin plugin, Runnable runnable, long delay, long period) {
         return new BukkitTask(Bukkit.getScheduler().runTaskTimer(plugin, runnable, delay, period), true);
     }
 
     @Override
-    public RunnableTask runTaskAsynchronously(Runnable runnable) {
+    public GlobalTask runTaskAsynchronously(Runnable runnable) {
         return new BukkitTask(Bukkit.getScheduler().runTaskAsynchronously(plugin, runnable));
     }
 
     @Override
-    public RunnableTask runTaskLaterAsynchronously(Runnable runnable, long delay) {
+    public GlobalTask runTaskLaterAsynchronously(Runnable runnable, long delay) {
         return new BukkitTask(Bukkit.getScheduler().runTaskLaterAsynchronously(plugin, runnable, delay));
     }
 
     @Override
-    public RunnableTask runTaskTimerAsynchronously(Runnable runnable, long delay, long period) {
+    public GlobalTask runTaskTimerAsynchronously(Runnable runnable, long delay, long period) {
         return new BukkitTask(Bukkit.getScheduler().runTaskTimerAsynchronously(plugin, runnable, delay, period), true);
     }
 
     @Override
-    public RunnableTask runTaskAsynchronously(Plugin plugin, Runnable runnable) {
+    public GlobalTask runTaskAsynchronously(Plugin plugin, Runnable runnable) {
         return new BukkitTask(Bukkit.getScheduler().runTaskAsynchronously(plugin, runnable));
     }
 
     @Override
-    public RunnableTask runTaskLaterAsynchronously(Plugin plugin, Runnable runnable, long delay) {
+    public GlobalTask runTaskLaterAsynchronously(Plugin plugin, Runnable runnable, long delay) {
         return new BukkitTask(Bukkit.getScheduler().runTaskLaterAsynchronously(plugin, runnable, delay));
     }
 
     @Override
-    public RunnableTask runTaskTimerAsynchronously(Plugin plugin, Runnable runnable, long delay, long period) {
+    public GlobalTask runTaskTimerAsynchronously(Plugin plugin, Runnable runnable, long delay, long period) {
         return new BukkitTask(Bukkit.getScheduler().runTaskTimerAsynchronously(plugin, runnable, delay, period), true);
     }
 
@@ -115,7 +115,7 @@ final class BukkitScheduler implements GlobalScheduler {
         return "BukkitScheduler{plugin=" + plugin + '}';
     }
 
-    private static final class BukkitTask implements RunnableTask {
+    private static final class BukkitTask implements GlobalTask {
 
         org.bukkit.scheduler.BukkitTask task;
         @Getter
@@ -152,7 +152,7 @@ final class BukkitScheduler implements GlobalScheduler {
 
         @Override
         public boolean isRunning() {
-            return Bukkit.getServer().getScheduler().isCurrentlyRunning(getTaskId());
+            return Bukkit.getScheduler().isCurrentlyRunning(getTaskId());
         }
     }
 }
