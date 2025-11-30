@@ -17,14 +17,14 @@ class SchedulerUtils {
         }
     }
 
-    private static final String PREFIX = "io.papermc.paper.threadedregions.";
+    private final String PREFIX = "io.papermc.paper.threadedregions.";
 
-    private static final boolean FOLIA_EXISTS = exists(PREFIX + "RegionizedServer"),
+    private final boolean FOLIA_EXISTS = exists(PREFIX + "RegionizedServer"),
             CANVAS_EXISTS = exists("io.canvasmc.canvas.server.ThreadedServer"),
             EXPANDED_SCHEDULING_EXISTS = exists(PREFIX + "scheduler.ScheduledTask");
 
     @NotNull
-    static GlobalScheduler getScheduler(Plugin plugin) {
+    GlobalScheduler getScheduler(Plugin plugin) {
         if (FOLIA_EXISTS || CANVAS_EXISTS)
             return new FoliaScheduler(plugin);
 
